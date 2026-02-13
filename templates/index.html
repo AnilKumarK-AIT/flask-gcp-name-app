@@ -1,69 +1,118 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <title>Name Storage App</title>
-    <style>
-        body {
-            margin:0;
-            font-family: Arial;
-            background: linear-gradient(135deg, #667eea, #764ba2);
-            height:100vh;
-            display:flex;
-            justify-content:center;
-            align-items:center;
-        }
+<meta charset="UTF-8">
+<title>Name Storage App</title>
 
-        .card {
-            background:white;
-            padding:40px;
-            border-radius:12px;
-            width:350px;
-            text-align:center;
-            box-shadow:0 10px 25px rgba(0,0,0,0.25);
-        }
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
 
-        h2 { margin-bottom:20px; }
+<style>
+* {
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
 
-        input {
-            width:100%;
-            padding:12px;
-            margin-top:10px;
-            border-radius:6px;
-            border:1px solid #ccc;
-            font-size:16px;
-        }
+body {
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background: linear-gradient(270deg,#667eea,#764ba2,#6b8cff,#8e54e9);
+    background-size:800% 800%;
+    animation: gradientBG 12s ease infinite;
+}
 
-        button {
-            margin-top:20px;
-            padding:12px;
-            width:100%;
-            border:none;
-            border-radius:6px;
-            background:#667eea;
-            color:white;
-            font-size:16px;
-            cursor:pointer;
-        }
+@keyframes gradientBG {
+    0% {background-position:0% 50%;}
+    50% {background-position:100% 50%;}
+    100% {background-position:0% 50%;}
+}
 
-        button:hover { background:#5a67d8; }
+.card {
+    width:380px;
+    padding:40px;
+    border-radius:20px;
+    backdrop-filter: blur(18px);
+    background: rgba(255,255,255,0.12);
+    border:1px solid rgba(255,255,255,0.25);
+    box-shadow:0 20px 40px rgba(0,0,0,0.25);
+    text-align:center;
+    color:white;
+    animation: fadeUp 0.8s ease;
+}
 
-        .msg {
-            margin-top:15px;
-            color:green;
-            font-weight:bold;
-        }
-    </style>
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(40px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+h2 {
+    font-weight:600;
+    margin-bottom:25px;
+    letter-spacing:0.5px;
+}
+
+input {
+    width:100%;
+    padding:14px;
+    border-radius:10px;
+    border:none;
+    outline:none;
+    margin-bottom:20px;
+    font-size:15px;
+    background: rgba(255,255,255,0.9);
+}
+
+button {
+    width:100%;
+    padding:14px;
+    border:none;
+    border-radius:10px;
+    background: linear-gradient(135deg,#00c6ff,#0072ff);
+    color:white;
+    font-size:16px;
+    font-weight:500;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    transform:translateY(-2px) scale(1.02);
+    box-shadow:0 8px 18px rgba(0,0,0,0.25);
+}
+
+.msg {
+    margin-top:18px;
+    padding:10px;
+    border-radius:8px;
+    background: rgba(0,255,150,0.18);
+    border:1px solid rgba(0,255,150,0.4);
+    animation: pop 0.4s ease;
+}
+
+@keyframes pop {
+    from {transform:scale(0.85); opacity:0;}
+    to {transform:scale(1); opacity:1;}
+}
+</style>
 </head>
+
 <body>
-    <div class="card">
-        <h2>Store Your Name</h2>
-        <form method="post">
-            <input name="name" placeholder="Enter your name" required>
-            <button type="submit">Submit</button>
-        </form>
-        {% if message %}
-        <div class="msg">{{ message }}</div>
-        {% endif %}
-    </div>
+
+<div class="card">
+    <h2>✨ Store Your Name</h2>
+
+    <form method="post">
+        <input name="name" placeholder="Enter your name" required>
+        <button type="submit">Save to Cloud</button>
+    </form>
+
+    {% if message %}
+    <div class="msg">{{ message }}</div>
+    {% endif %}
+</div>
+
 </body>
 </html>
